@@ -1931,6 +1931,7 @@ def test_xlsx_number_formats_survive_document_conversion(tmp_path: Path) -> None
         ("Due", datetime(2025, 2, 1), '"Due "mmm d', "Due Feb 1"),
         ("Negative", -5, '"$"#,##0.00_);\\("$"#,##0.00\\)', "($5.00)"),
         ("Percent", 0.125, "0%", "13%"),
+        ("Growth", 0.125, "+0.0%;-0.0%;0.0%", "+12.5%"),
         ("Currency", 12.5, "[$$-409]#,##0", "$13"),
         ("Euro", 1234.5, "[$€-407] #,##0.00", "€ 1,234.50"),
         ("Rupee", 1234.5, "[$₹-4009] #,##0.00", "₹ 1,234.50"),

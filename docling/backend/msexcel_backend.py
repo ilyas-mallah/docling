@@ -319,7 +319,7 @@ def _format_excel_number(value: int | float, fmt: str) -> str:
     normalized = section.replace('"', "")
     normalized = re.sub(rf"\\([()${currency_class} -])", r"\1", normalized)
     match = re.fullmatch(
-        rf"(?P<prefix>[{currency_class}( -]*)(?P<number>#,##0|0)"
+        rf"(?P<prefix>[{currency_class}( +-]*)(?P<number>#,##0|0)"
         rf"(?:\.(?P<decimals>0{{1,15}}))?(?P<suffix>[{currency_class}% )-]*)",
         normalized,
     )
